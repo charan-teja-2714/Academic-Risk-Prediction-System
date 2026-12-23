@@ -29,6 +29,18 @@ CORS_ORIGINS = [
     if origin.strip()
 ]
 
+def _parse_bool_env(name: str, default: bool) -> bool:
+    raw = os.getenv(name)
+    if raw is None or raw.strip() == "":
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
+# Domain-separation feature flags
+ENABLE_OULAD_RESEARCH_API = _parse_bool_env("ENABLE_OULAD_RESEARCH_API", True)
+ENABLE_LEGACY_OULAD_ROOT_ALIASES = _parse_bool_env("ENABLE_LEGACY_OULAD_ROOT_ALIASES", True)
+ENABLE_LEGACY_DEMO_API = _parse_bool_env("ENABLE_LEGACY_DEMO_API", False)
+
 MAX_UPLOAD_BYTES_FALLBACK = 10 * 1024 * 1024  # 10 MB
 
 # Ensure runtime directories exist

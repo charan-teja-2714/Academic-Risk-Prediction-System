@@ -42,7 +42,9 @@ from app.services.oulad_schema import (
 )
 
 logger = logging.getLogger(__name__)
-router = APIRouter(prefix="/api", tags=["oulad-predictions"])
+oulad_core_router = APIRouter()
+router = APIRouter(prefix="/api/oulad", tags=["oulad-research"])
+legacy_router = APIRouter(prefix="/api", tags=["oulad-legacy-aliases"], deprecated=True)
 
 # Small bounded in-memory cache strictly for downloadable validation error reports (no disk persistence).
 _VALIDATION_CACHE_MAX = 40
@@ -264,7 +266,7 @@ def _persist_batch(
     }
 
 
-@router.get("/bulk/template")
+@oulad_core_router.get("/bulk/template")
 def download_bulk_template():
     """Generate and return the official faculty Excel template (.xlsx)."""
     data = generate_template_workbook()
@@ -290,7 +292,7 @@ async def _read_upload_bytes_safely(upload: UploadFile) -> tuple[bytes, str]:
     return content, safe_name
 
 
-@router.post("/bulk/validate")
+@oulad_core_router.post("/bulk/validate")
 async def validate_bulk_file(
     file: UploadFile = File(...),
     checkpoint: int = Form(60),
@@ -332,7 +334,7 @@ async def validate_bulk_file(
     }
 
 
-@router.get("/bulk/validation-report/{validation_id}")
+@oulad_core_router.get("/bulk/validation-report/{validation_id}")
 def download_validation_report(validation_id: str):
     """Download an Excel validation error report for a recently validated upload."""
     summary = _validation_cache.get(validation_id)
@@ -349,7 +351,7 @@ def download_validation_report(validation_id: str):
     )
 
 
-@router.post("/predict")
+@oulad_core_router.post("/predict")
 def predict_individual(req: IndividualPredictionRequest):
     """Generate binary risk + multiclass outcome prediction for a single student record."""
     clean_features = _validate_individual_features(req.features, checkpoint_day=req.checkpoint_day)
@@ -399,7 +401,7 @@ def predict_individual(req: IndividualPredictionRequest):
     }
 
 
-@router.post("/predict/bulk")
+@oulad_core_router.post("/predict/bulk")
 async def predict_bulk(
     file: UploadFile = File(...),
     checkpoint: int = Form(60),
@@ -480,7 +482,7 @@ async def predict_bulk(
     }
 
 
-@router.get("/bulk/{batch_id}/export")
+@oulad_core_router.get("/bulk/{batch_id}/export")
 def export_bulk_predictions(batch_id: str):
     """Download the formatted multi-sheet Excel prediction report for a completed batch."""
     with get_conn() as conn:
@@ -533,7 +535,7 @@ def export_bulk_predictions(batch_id: str):
     )
 
 
-@router.get("/history")
+@oulad_core_router.get("/history")
 def get_prediction_history():
     """Return real dashboard aggregate statistics and recent individual/bulk history from SQLite."""
     with get_conn() as conn:
@@ -608,7 +610,7 @@ def get_prediction_history():
     }
 
 
-@router.get("/history/{batch_id}")
+@oulad_core_router.get("/history/{batch_id}")
 def get_history_batch_detail(batch_id: str):
     """Retrieve a previously executed individual or bulk batch with its saved predictions."""
     with get_conn() as conn:
@@ -655,11 +657,40 @@ def get_history_batch_detail(batch_id: str):
     }
 
 
-@router.delete("/history/{batch_id}")
+@oulad_core_router.delete("/history/{batch_id}")
 def delete_history_batch(batch_id: str):
     with get_conn() as conn:
         cur = conn.execute("DELETE FROM oulad_batches WHERE batch_id = ?", (batch_id,))
         if cur.rowcount == 0:
             raise HTTPException(status_code=404, detail="Prediction batch not found.")
     return {"deleted": True, "batch_id": batch_id}
+
+
+@router.get("/health")
+def oulad_health():
+    """OULAD research domain health status."""
+    if not oulad_prediction_service.is_loaded:
+        try:
+            oulad_prediction_service.ensure_loaded()
+        except OuladModelLoadError:
+            pass
+    return {
+        "domain": "oulad_research",
+        "enabled": True,
+        **oulad_prediction_service.get_health_status(),
+    }
+
+
+@router.get("/model-info")
+@legacy_router.get("/model-info")
+def oulad_model_info():
+    """OULAD research model metadata and verified feature schema."""
+    try:
+        return oulad_prediction_service.get_model_info()
+    except OuladModelLoadError as exc:
+        raise HTTPException(status_code=503, detail=f"OULAD model artifacts unavailable: {exc}") from exc
+
+
+router.include_router(oulad_core_router)
+legacy_router.include_router(oulad_core_router)
 
