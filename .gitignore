@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+*.local
+
+# Runtime SQLite, temp uploads & launcher PID file
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/data/uploads/
+.demo_launcher_pids.json
+
+# Environment variables / secrets (never commit real API keys or certificates)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Raw & processed datasets (large / governance-controlled; keep JSON summaries in processed/)
+backend/data/raw/
+backend/data/processed/*/*.csv
+data/raw/
+data/processed/
+
+# Large or regenerable model binaries (manage via Git LFS or separate artifact storage)
+# Small primary XGBoost binaries (0.30 MB each) and legacy demo v1.0.0 binaries (0.40 MB total) remain tracked.
+backend/models/oulad/multiclass_*_random_forest_balanced.joblib
+backend/models/oulad_alternatives/*.joblib
+*.pt
+*.pth
+*.h5
+*.onnx
+
+# Regenerable heavy SHAP binary arrays and rendered plot exports (keep text/CSV/JSON reports)
+reports/oulad_explainability/shap_samples/
+reports/oulad_explainability/plots/
+reports/oulad_explainability/waterfalls/
+
+# OS / Editor / Build
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp
+.ipynb_checkpoints/
+build/
+dist/
+
+# Raw generated training dataset cache (keep code reproducible)
+ml_pipeline/data/generated/
+

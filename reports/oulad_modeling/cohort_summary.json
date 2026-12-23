@@ -1,0 +1,170 @@
+[
+  {
+    "cutoff_day": 28,
+    "cohort": "all_enrollments",
+    "eligibility_rule": "All enrollments retained (reference cohort).",
+    "total_source_rows": 32593,
+    "cohort_rows": 32593,
+    "excluded_already_unregistered": 0,
+    "null_unregistration_withdrawn_retained": 93,
+    "unique_students": 28785,
+    "final_result_distribution": {
+      "Distinction": 3024,
+      "Fail": 7052,
+      "Pass": 12361,
+      "Withdrawn": 10156
+    },
+    "binary_risk_distribution": {
+      "0_not_at_risk": 15385,
+      "1_at_risk": 17208
+    },
+    "binary_at_risk_rate": 0.528
+  },
+  {
+    "cutoff_day": 28,
+    "cohort": "active_at_cutoff",
+    "eligibility_rule": "Retain enrollments where date_unregistration is NaN OR date_unregistration > 28. Excludes students known to have withdrawn on or before cutoff; keeps subsequent withdrawals as valid at-risk outcomes.",
+    "total_source_rows": 32593,
+    "cohort_rows": 27538,
+    "excluded_already_unregistered": 5055,
+    "null_unregistration_withdrawn_retained": 93,
+    "unique_students": 24839,
+    "final_result_distribution": {
+      "Distinction": 3024,
+      "Fail": 7044,
+      "Pass": 12361,
+      "Withdrawn": 5109
+    },
+    "binary_risk_distribution": {
+      "0_not_at_risk": 15385,
+      "1_at_risk": 12153
+    },
+    "binary_at_risk_rate": 0.4413
+  },
+  {
+    "cutoff_day": 60,
+    "cohort": "all_enrollments",
+    "eligibility_rule": "All enrollments retained (reference cohort).",
+    "total_source_rows": 32593,
+    "cohort_rows": 32593,
+    "excluded_already_unregistered": 0,
+    "null_unregistration_withdrawn_retained": 93,
+    "unique_students": 28785,
+    "final_result_distribution": {
+      "Distinction": 3024,
+      "Fail": 7052,
+      "Pass": 12361,
+      "Withdrawn": 10156
+    },
+    "binary_risk_distribution": {
+      "0_not_at_risk": 15385,
+      "1_at_risk": 17208
+    },
+    "binary_at_risk_rate": 0.528
+  },
+  {
+    "cutoff_day": 60,
+    "cohort": "active_at_cutoff",
+    "eligibility_rule": "Retain enrollments where date_unregistration is NaN OR date_unregistration > 60. Excludes students known to have withdrawn on or before cutoff; keeps subsequent withdrawals as valid at-risk outcomes.",
+    "total_source_rows": 32593,
+    "cohort_rows": 26361,
+    "excluded_already_unregistered": 6232,
+    "null_unregistration_withdrawn_retained": 93,
+    "unique_students": 23985,
+    "final_result_distribution": {
+      "Distinction": 3024,
+      "Fail": 7044,
+      "Pass": 12361,
+      "Withdrawn": 3932
+    },
+    "binary_risk_distribution": {
+      "0_not_at_risk": 15385,
+      "1_at_risk": 10976
+    },
+    "binary_at_risk_rate": 0.4164
+  },
+  {
+    "cutoff_day": 90,
+    "cohort": "all_enrollments",
+    "eligibility_rule": "All enrollments retained (reference cohort).",
+    "total_source_rows": 32593,
+    "cohort_rows": 32593,
+    "excluded_already_unregistered": 0,
+    "null_unregistration_withdrawn_retained": 93,
+    "unique_students": 28785,
+    "final_result_distribution": {
+      "Distinction": 3024,
+      "Fail": 7052,
+      "Pass": 12361,
+      "Withdrawn": 10156
+    },
+    "binary_risk_distribution": {
+      "0_not_at_risk": 15385,
+      "1_at_risk": 17208
+    },
+    "binary_at_risk_rate": 0.528
+  },
+  {
+    "cutoff_day": 90,
+    "cohort": "active_at_cutoff",
+    "eligibility_rule": "Retain enrollments where date_unregistration is NaN OR date_unregistration > 90. Excludes students known to have withdrawn on or before cutoff; keeps subsequent withdrawals as valid at-risk outcomes.",
+    "total_source_rows": 32593,
+    "cohort_rows": 25562,
+    "excluded_already_unregistered": 7031,
+    "null_unregistration_withdrawn_retained": 93,
+    "unique_students": 23398,
+    "final_result_distribution": {
+      "Distinction": 3024,
+      "Fail": 7044,
+      "Pass": 12361,
+      "Withdrawn": 3133
+    },
+    "binary_risk_distribution": {
+      "0_not_at_risk": 15385,
+      "1_at_risk": 10177
+    },
+    "binary_at_risk_rate": 0.3981
+  },
+  {
+    "cutoff_day": 120,
+    "cohort": "all_enrollments",
+    "eligibility_rule": "All enrollments retained (reference cohort).",
+    "total_source_rows": 32593,
+    "cohort_rows": 32593,
+    "excluded_already_unregistered": 0,
+    "null_unregistration_withdrawn_retained": 93,
+    "unique_students": 28785,
+    "final_result_distribution": {
+      "Distinction": 3024,
+      "Fail": 7052,
+      "Pass": 12361,
+      "Withdrawn": 10156
+    },
+    "binary_risk_distribution": {
+      "0_not_at_risk": 15385,
+      "1_at_risk": 17208
+    },
+    "binary_at_risk_rate": 0.528
+  },
+  {
+    "cutoff_day": 120,
+    "cohort": "active_at_cutoff",
+    "eligibility_rule": "Retain enrollments where date_unregistration is NaN OR date_unregistration > 120. Excludes students known to have withdrawn on or before cutoff; keeps subsequent withdrawals as valid at-risk outcomes.",
+    "total_source_rows": 32593,
+    "cohort_rows": 24777,
+    "excluded_already_unregistered": 7816,
+    "null_unregistration_withdrawn_retained": 93,
+    "unique_students": 22849,
+    "final_result_distribution": {
+      "Distinction": 3024,
+      "Fail": 7044,
+      "Pass": 12361,
+      "Withdrawn": 2348
+    },
+    "binary_risk_distribution": {
+      "0_not_at_risk": 15385,
+      "1_at_risk": 9392
+    },
+    "binary_at_risk_rate": 0.3791
+  }
+]

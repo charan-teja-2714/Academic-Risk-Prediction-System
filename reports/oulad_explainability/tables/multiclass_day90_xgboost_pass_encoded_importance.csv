@@ -1,0 +1,87 @@
+encoded_feature,original_feature,mean_abs_shap,mean_signed_shap,rank
+num__assess_completion_ratio,assess_completion_ratio,0.3945940751992443,-0.028675114478003166,1
+num__vle_last_click_day,vle_last_click_day,0.1537969110074454,-0.00876969628051739,2
+num__assess_mean_score,assess_mean_score,0.09726449528456288,0.005523545569294944,3
+num__vle_recent_clicks_14d,vle_recent_clicks_14d,0.09018683608498183,-0.010545043035179698,4
+num__assess_weighted_score_pct,assess_weighted_score_pct,0.07748670715619814,0.002532598384724411,5
+num__assess_latest_submit_day,assess_latest_submit_day,0.06394739901007779,-0.013640823248110244,6
+num__vle_recent_active_days_14d,vle_recent_active_days_14d,0.05592661305293733,-0.00816350174145919,7
+num__assess_latest_score,assess_latest_score,0.051118005718474156,0.007165443158018756,8
+num__vle_clicks_oucontent,vle_clicks_oucontent,0.04857766679147648,0.0030827094854965235,9
+num__vle_clicks_page,vle_clicks_page,0.04146870853861327,-0.0026187189133313944,10
+num__assess_due_count_by_cutoff,assess_due_count_by_cutoff,0.040868826280591,-0.0021454863183620557,11
+cat__highest_education_A Level or Equivalent,highest_education,0.04043911348441906,0.002549568689754959,12
+num__assess_avg_days_early_or_late,assess_avg_days_early_or_late,0.039394370595538186,-0.00966779042041525,13
+num__module_presentation_length,module_presentation_length,0.032319948537225716,0.007843273632435014,14
+num__vle_clicks_forumng,vle_clicks_forumng,0.0272822353593878,0.006800515548302425,15
+num__assess_late_submitted_count,assess_late_submitted_count,0.02660950732236597,-0.0010311394156226016,16
+num__vle_pre_course_clicks,vle_pre_course_clicks,0.023001810531668165,0.006961918985145533,17
+num__vle_days_since_last_click,vle_days_since_last_click,0.022608614810576542,-0.0015906985701964005,18
+num__studied_credits,studied_credits,0.020549831389075554,0.0018918493032440888,19
+num__vle_first_click_day,vle_first_click_day,0.020334160175845127,0.0043527000173244216,20
+cat__highest_education_Lower Than A Level,highest_education,0.01998744078739473,0.0013307888878545781,21
+num__vle_clicks_ouwiki,vle_clicks_ouwiki,0.018994697426917267,-0.0003256980679434488,22
+num__assess_score_std,assess_score_std,0.018454127706522563,-0.00047060894575115563,23
+num__vle_total_clicks,vle_total_clicks,0.01675929327269116,0.0023168352138760394,24
+num__assess_max_score,assess_max_score,0.01596959806671582,0.004757729671271952,25
+num__vle_clicks_subpage,vle_clicks_subpage,0.01410858077564335,-0.0019334826029982653,26
+num__vle_clicks_url,vle_clicks_url,0.012303537398955795,-0.0026456583997067364,27
+num__date_registration,date_registration,0.012267073992192673,-0.00019982478269266722,28
+num__vle_clicks_resource,vle_clicks_resource,0.011625383239275469,-0.00047919097999729295,29
+num__vle_distinct_resources,vle_distinct_resources,0.011460655805775592,0.00026113529560243463,30
+num__assess_min_score,assess_min_score,0.01048725238539882,-0.0003093487462854686,31
+num__vle_clicks_quiz,vle_clicks_quiz,0.009994802930849984,-0.0036311874951970836,32
+num__assess_scored_count,assess_scored_count,0.009956268856777752,0.0003329200946347555,33
+num__vle_distinct_activity_types,vle_distinct_activity_types,0.009057157637379715,0.000993831591439085,34
+num__vle_clicks_oucollaborate,vle_clicks_oucollaborate,0.008469987854513233,0.00079906154950404,35
+num__vle_active_days,vle_active_days,0.008194070469577128,-0.002255088797097413,36
+num__vle_clicks_homepage,vle_clicks_homepage,0.007973387542634738,-0.0007276540568709606,37
+num__vle_clicks_dualpane,vle_clicks_dualpane,0.007663422561918566,-0.004667878847046813,38
+num__assess_submitted_count,assess_submitted_count,0.0060993367069138915,-0.003895040187647099,39
+cat__region_Ireland,region,0.005258896764038946,-0.0005719738290994429,40
+num__assess_due_submitted_count,assess_due_submitted_count,0.00493133882728871,-0.0006929023706936278,41
+cat__disability_N,disability,0.003795005738484906,0.0006105792016576743,42
+num__vle_clicks_htmlactivity,vle_clicks_htmlactivity,0.003403719528439252,-0.0016157814107900798,43
+num__vle_clicks_externalquiz,vle_clicks_externalquiz,0.0033241896998340973,-0.0008892854489706221,44
+num__num_of_prev_attempts,num_of_prev_attempts,0.002765616530430268,-0.00016396335690806163,45
+cat__highest_education_HE Qualification,highest_education,0.0027645238758297573,-0.0008505407176213343,46
+num__vle_clicks_ouelluminate,vle_clicks_ouelluminate,0.0026319402771216105,-0.0011563292674778495,47
+cat__imd_band_0-10%,imd_band,0.0024207706787783504,0.0004793641960844981,48
+cat__imd_band_30-40%,imd_band,0.0023661042765626915,0.00022322866430913506,49
+cat__region_North Western Region,region,0.002078989141903006,-2.7260913132340798e-05,50
+num__assess_banked_count,assess_banked_count,0.0020751391620724424,-0.0009293360872543415,51
+cat__age_band_0-35,age_band,0.0019019539447108396,-0.00017942674453515784,52
+cat__region_Scotland,region,0.0018072113005109744,-0.0003229529345378978,53
+cat__highest_education_No Formal quals,highest_education,0.0015905039636389148,0.000619922699348538,54
+cat__region_West Midlands Region,region,0.0015860212259343825,0.0003051662261947052,55
+cat__region_South West Region,region,0.0015508002252739958,0.0005179424008514621,56
+cat__region_Yorkshire Region,region,0.0014646965287916825,-0.0005846940070623535,57
+num__vle_clicks_questionnaire,vle_clicks_questionnaire,0.001420688802591754,-0.00018844360696966794,58
+num__vle_clicks_glossary,vle_clicks_glossary,0.0014198559437529185,2.201154676731403e-06,59
+cat__region_South Region,region,0.001409779545624041,-0.00012287875088513918,60
+cat__imd_band_70-80%,imd_band,0.0011167793906759474,0.00016539962965762253,61
+cat__imd_band_80-90%,imd_band,0.0010760373967612397,0.0001986399804154644,62
+cat__region_North Region,region,0.001056986255614901,-0.00024495265517907717,63
+cat__gender_F,gender,0.0009261237556405827,-0.00028342775577329995,64
+cat__imd_band_40-50%,imd_band,0.0009112158826406832,0.000285714295899378,65
+cat__imd_band_50-60%,imd_band,0.000905851284429084,-5.785313018423028e-05,66
+cat__region_South East Region,region,0.0007190656177197527,0.00016089576781596403,67
+cat__imd_band_90-100%,imd_band,0.0007102565730572698,0.00025827547838562064,68
+cat__region_London Region,region,0.0005790630782838001,0.00010211955723352814,69
+cat__highest_education_Post Graduate Qualification,highest_education,0.0005662816077732713,0.0005662816077732713,70
+cat__region_East Anglian Region,region,0.0005514421806205042,-0.0001897504172753548,71
+cat__imd_band_60-70%,imd_band,0.000510957799886821,-1.9587209564633255e-06,72
+cat__gender_M,gender,0.00045860353069729235,-0.00021993014299659982,73
+cat__region_East Midlands Region,region,0.0003455552206374703,-0.00019786580489017136,74
+num__vle_clicks_dataplus,vle_clicks_dataplus,0.0003222698515513909,6.241955512668961e-05,75
+cat__imd_band_10-20%,imd_band,0.00023107250242028387,0.0001711549648782238,76
+cat__disability_Y,disability,0.00022686087489127947,-6.172309517860423e-05,77
+num__vle_clicks_sharedsubpage,vle_clicks_sharedsubpage,0.00021963098120759243,-0.00014088536202325487,78
+cat__imd_band_20-30%,imd_band,8.652080758474767e-05,-6.891385875642306e-05,79
+cat__age_band_35-55,age_band,3.551155470777303e-05,-3.551155470777303e-05,80
+cat__region_Wales,region,1.4004558324813845e-05,2.4507977068424237e-06,81
+num__vle_clicks_repeatactivity,vle_clicks_repeatactivity,0.0,0.0,82
+num__vle_clicks_folder,vle_clicks_folder,0.0,0.0,83
+cat__age_band_55<=,age_band,0.0,0.0,84
+num__has_vle_activity,has_vle_activity,0.0,0.0,85
+num__has_assessment_submission,has_assessment_submission,0.0,0.0,86

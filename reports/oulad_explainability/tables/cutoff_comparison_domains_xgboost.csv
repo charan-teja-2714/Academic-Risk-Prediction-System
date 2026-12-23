@@ -1,0 +1,17 @@
+cutoff_day,domain,mean_abs_shap_sum,share_pct
+28,Assessment Performance,0.188974,32.694
+28,Enrollment Context,0.010378,1.795
+28,Student Background,0.135395,23.424
+28,VLE Online Engagement,0.243261,42.086
+60,Assessment Performance,0.264215,46.914
+60,Enrollment Context,0.005736,1.019
+60,Student Background,0.073546,13.059
+60,VLE Online Engagement,0.219696,39.009
+90,Assessment Performance,0.297316,49.414
+90,Enrollment Context,0.012623,2.098
+90,Student Background,0.062659,10.414
+90,VLE Online Engagement,0.229083,38.074
+120,Assessment Performance,0.299087,51.676
+120,Enrollment Context,0.006974,1.205
+120,Student Background,0.047165,8.149
+120,VLE Online Engagement,0.225549,38.97

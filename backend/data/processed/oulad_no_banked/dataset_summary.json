@@ -1,0 +1,639 @@
+{
+  "generated_at_utc": "2026-12-21T12:06:35.929278+00:00",
+  "config": {
+    "raw_dir": "I:\\FYP26_27\\ABC\\backend\\data\\raw\\oulad",
+    "output_dir": "backend\\data\\processed\\oulad_no_banked",
+    "report_path": "reports\\oulad_preprocessing_report_no_banked.md",
+    "cutoff_days": [
+      28,
+      60,
+      90,
+      120
+    ],
+    "recent_window_days": 14,
+    "chunk_size": 250000,
+    "duplicate_policy": "preserve",
+    "include_banked_assessments": false,
+    "exclude_exam_assessments": true,
+    "random_seed": 42,
+    "test_size": 0.2,
+    "n_group_folds": 5,
+    "temporal_train_presentations": [
+      "2013B",
+      "2013J"
+    ],
+    "temporal_test_presentations": [
+      "2014B",
+      "2014J"
+    ],
+    "na_tokens": [
+      "?",
+      ""
+    ]
+  },
+  "source_tables_loaded": {
+    "courses.csv": {
+      "rows": 22,
+      "columns": 3
+    },
+    "assessments.csv": {
+      "rows": 206,
+      "columns": 6
+    },
+    "vle.csv": {
+      "rows": 6364,
+      "columns": 6
+    },
+    "studentInfo.csv": {
+      "rows": 32593,
+      "columns": 12
+    },
+    "studentRegistration.csv": {
+      "rows": 32593,
+      "columns": 5
+    },
+    "studentAssessment.csv": {
+      "rows": 173912,
+      "columns": 5
+    },
+    "studentVle.csv": {
+      "rows": 10655280,
+      "columns": 6
+    }
+  },
+  "enrollment_rows": 32593,
+  "unique_students": 28785,
+  "records_excluded_count": 0,
+  "imd_band_10_20_normalized_count": 3516,
+  "final_result_distribution": {
+    "Distinction": 3024,
+    "Fail": 7052,
+    "Pass": 12361,
+    "Withdrawn": 10156
+  },
+  "binary_risk_distribution": {
+    "0_not_at_risk_pass_or_distinction": 15385,
+    "1_at_risk_fail_or_withdrawn": 17208
+  },
+  "identifier_columns": [
+    "code_module",
+    "code_presentation",
+    "id_student"
+  ],
+  "target_columns": [
+    "final_result",
+    "target_binary_at_risk"
+  ],
+  "split_columns": [
+    "split_group_holdout",
+    "split_group_kfold_5",
+    "split_temporal_strict"
+  ],
+  "predictor_feature_columns": [
+    "gender",
+    "region",
+    "highest_education",
+    "imd_band",
+    "age_band",
+    "num_of_prev_attempts",
+    "studied_credits",
+    "disability",
+    "module_presentation_length",
+    "date_registration",
+    "vle_total_clicks",
+    "vle_active_days",
+    "vle_distinct_resources",
+    "vle_distinct_activity_types",
+    "vle_pre_course_clicks",
+    "vle_recent_clicks_14d",
+    "vle_recent_active_days_14d",
+    "vle_first_click_day",
+    "vle_last_click_day",
+    "vle_days_since_last_click",
+    "has_vle_activity",
+    "vle_clicks_dataplus",
+    "vle_clicks_dualpane",
+    "vle_clicks_externalquiz",
+    "vle_clicks_folder",
+    "vle_clicks_forumng",
+    "vle_clicks_glossary",
+    "vle_clicks_homepage",
+    "vle_clicks_htmlactivity",
+    "vle_clicks_oucollaborate",
+    "vle_clicks_oucontent",
+    "vle_clicks_ouelluminate",
+    "vle_clicks_ouwiki",
+    "vle_clicks_page",
+    "vle_clicks_questionnaire",
+    "vle_clicks_quiz",
+    "vle_clicks_repeatactivity",
+    "vle_clicks_resource",
+    "vle_clicks_sharedsubpage",
+    "vle_clicks_subpage",
+    "vle_clicks_url",
+    "assess_submitted_count",
+    "assess_scored_count",
+    "assess_banked_count",
+    "assess_mean_score",
+    "assess_min_score",
+    "assess_max_score",
+    "assess_score_std",
+    "assess_latest_score",
+    "assess_latest_submit_day",
+    "assess_due_submitted_count",
+    "assess_late_submitted_count",
+    "assess_avg_days_early_or_late",
+    "assess_weighted_score_pct",
+    "has_assessment_submission",
+    "assess_due_count_by_cutoff",
+    "assess_completion_ratio"
+  ],
+  "splits": {
+    "random_seed": 42,
+    "test_size": 0.2,
+    "group_holdout_counts": {
+      "train": 26122,
+      "test": 6471
+    },
+    "group_holdout_unique_students": {
+      "train": 23028,
+      "test": 5757
+    },
+    "group_kfold_n_splits": 5,
+    "group_kfold_row_counts": {
+      "0": 6519,
+      "1": 6519,
+      "2": 6519,
+      "3": 6518,
+      "4": 6518
+    },
+    "temporal_train_presentations": [
+      "2013B",
+      "2013J"
+    ],
+    "temporal_test_presentations": [
+      "2014B",
+      "2014J"
+    ],
+    "temporal_counts": {
+      "test": 17102,
+      "train": 13529,
+      "excluded_overlap": 1962
+    }
+  },
+  "cutoffs": {
+    "28": {
+      "output_file": "features_day_28.csv",
+      "rows": 32593,
+      "total_columns": 65,
+      "predictor_columns_count": 57,
+      "pct_with_vle_activity": 88.338,
+      "pct_with_assessment_submission": 62.3324,
+      "enrollments_unregistered_on_or_before_cutoff": 5055,
+      "missing_values": {
+        "imd_band": {
+          "count": 1111,
+          "pct": 3.4087
+        },
+        "date_registration": {
+          "count": 61,
+          "pct": 0.1872
+        },
+        "vle_first_click_day": {
+          "count": 3801,
+          "pct": 11.662
+        },
+        "vle_last_click_day": {
+          "count": 3801,
+          "pct": 11.662
+        },
+        "vle_days_since_last_click": {
+          "count": 3801,
+          "pct": 11.662
+        },
+        "assess_mean_score": {
+          "count": 12290,
+          "pct": 37.7075
+        },
+        "assess_min_score": {
+          "count": 12290,
+          "pct": 37.7075
+        },
+        "assess_max_score": {
+          "count": 12290,
+          "pct": 37.7075
+        },
+        "assess_score_std": {
+          "count": 29758,
+          "pct": 91.3018
+        },
+        "assess_latest_score": {
+          "count": 12290,
+          "pct": 37.7075
+        },
+        "assess_latest_submit_day": {
+          "count": 12277,
+          "pct": 37.6676
+        },
+        "assess_avg_days_early_or_late": {
+          "count": 12277,
+          "pct": 37.6676
+        },
+        "assess_weighted_score_pct": {
+          "count": 14122,
+          "pct": 43.3283
+        },
+        "assess_completion_ratio": {
+          "count": 5468,
+          "pct": 16.7766
+        }
+      }
+    },
+    "60": {
+      "output_file": "features_day_60.csv",
+      "rows": 32593,
+      "total_columns": 65,
+      "predictor_columns_count": 57,
+      "pct_with_vle_activity": 89.3106,
+      "pct_with_assessment_submission": 75.9979,
+      "enrollments_unregistered_on_or_before_cutoff": 6232,
+      "missing_values": {
+        "imd_band": {
+          "count": 1111,
+          "pct": 3.4087
+        },
+        "date_registration": {
+          "count": 53,
+          "pct": 0.1626
+        },
+        "vle_first_click_day": {
+          "count": 3484,
+          "pct": 10.6894
+        },
+        "vle_last_click_day": {
+          "count": 3484,
+          "pct": 10.6894
+        },
+        "vle_days_since_last_click": {
+          "count": 3484,
+          "pct": 10.6894
+        },
+        "assess_mean_score": {
+          "count": 7840,
+          "pct": 24.0542
+        },
+        "assess_min_score": {
+          "count": 7840,
+          "pct": 24.0542
+        },
+        "assess_max_score": {
+          "count": 7840,
+          "pct": 24.0542
+        },
+        "assess_score_std": {
+          "count": 14972,
+          "pct": 45.9362
+        },
+        "assess_latest_score": {
+          "count": 7840,
+          "pct": 24.0542
+        },
+        "assess_latest_submit_day": {
+          "count": 7823,
+          "pct": 24.0021
+        },
+        "assess_avg_days_early_or_late": {
+          "count": 7823,
+          "pct": 24.0021
+        },
+        "assess_weighted_score_pct": {
+          "count": 9763,
+          "pct": 29.9543
+        },
+        "assess_completion_ratio": {
+          "count": 2534,
+          "pct": 7.7747
+        }
+      }
+    },
+    "90": {
+      "output_file": "features_day_90.csv",
+      "rows": 32593,
+      "total_columns": 65,
+      "predictor_columns_count": 57,
+      "pct_with_vle_activity": 89.4609,
+      "pct_with_assessment_submission": 77.6424,
+      "enrollments_unregistered_on_or_before_cutoff": 7031,
+      "missing_values": {
+        "imd_band": {
+          "count": 1111,
+          "pct": 3.4087
+        },
+        "date_registration": {
+          "count": 49,
+          "pct": 0.1503
+        },
+        "vle_first_click_day": {
+          "count": 3435,
+          "pct": 10.5391
+        },
+        "vle_last_click_day": {
+          "count": 3435,
+          "pct": 10.5391
+        },
+        "vle_days_since_last_click": {
+          "count": 3435,
+          "pct": 10.5391
+        },
+        "assess_mean_score": {
+          "count": 7308,
+          "pct": 22.422
+        },
+        "assess_min_score": {
+          "count": 7308,
+          "pct": 22.422
+        },
+        "assess_max_score": {
+          "count": 7308,
+          "pct": 22.422
+        },
+        "assess_score_std": {
+          "count": 11351,
+          "pct": 34.8265
+        },
+        "assess_latest_score": {
+          "count": 7308,
+          "pct": 22.422
+        },
+        "assess_latest_submit_day": {
+          "count": 7287,
+          "pct": 22.3576
+        },
+        "assess_avg_days_early_or_late": {
+          "count": 7287,
+          "pct": 22.3576
+        },
+        "assess_weighted_score_pct": {
+          "count": 9592,
+          "pct": 29.4296
+        }
+      }
+    },
+    "120": {
+      "output_file": "features_day_120.csv",
+      "rows": 32593,
+      "total_columns": 65,
+      "predictor_columns_count": 57,
+      "pct_with_vle_activity": 89.5775,
+      "pct_with_assessment_submission": 77.9738,
+      "enrollments_unregistered_on_or_before_cutoff": 7816,
+      "missing_values": {
+        "imd_band": {
+          "count": 1111,
+          "pct": 3.4087
+        },
+        "date_registration": {
+          "count": 47,
+          "pct": 0.1442
+        },
+        "vle_first_click_day": {
+          "count": 3397,
+          "pct": 10.4225
+        },
+        "vle_last_click_day": {
+          "count": 3397,
+          "pct": 10.4225
+        },
+        "vle_days_since_last_click": {
+          "count": 3397,
+          "pct": 10.4225
+        },
+        "assess_mean_score": {
+          "count": 7202,
+          "pct": 22.0968
+        },
+        "assess_min_score": {
+          "count": 7202,
+          "pct": 22.0968
+        },
+        "assess_max_score": {
+          "count": 7202,
+          "pct": 22.0968
+        },
+        "assess_score_std": {
+          "count": 10274,
+          "pct": 31.5221
+        },
+        "assess_latest_score": {
+          "count": 7202,
+          "pct": 22.0968
+        },
+        "assess_latest_submit_day": {
+          "count": 7179,
+          "pct": 22.0262
+        },
+        "assess_avg_days_early_or_late": {
+          "count": 7179,
+          "pct": 22.0262
+        },
+        "assess_weighted_score_pct": {
+          "count": 9502,
+          "pct": 29.1535
+        }
+      }
+    }
+  },
+  "leakage_checks_passed": true,
+  "leakage_checks": {
+    "all_passed": true,
+    "total_checks": 37,
+    "failed_count": 0,
+    "checks": [
+      {
+        "check": "prohibited_columns_excluded",
+        "passed": true,
+        "detail": "No prohibited columns in predictor list."
+      },
+      {
+        "check": "date_unregistration_excluded",
+        "passed": true,
+        "detail": "date_unregistration absent from all cutoff CSVs."
+      },
+      {
+        "check": "exam_scores_excluded",
+        "passed": true,
+        "detail": "0 Exam rows included in eligible assessment submissions."
+      },
+      {
+        "check": "no_fabricated_attendance_features",
+        "passed": true,
+        "detail": "No attendance columns invented (VLE clicks labeled honestly)."
+      },
+      {
+        "check": "day_28_unique_enrollment_keys",
+        "passed": true,
+        "detail": "rows=32593 (expected 32593), duplicate_keys=0"
+      },
+      {
+        "check": "day_28_target_distribution_preserved",
+        "passed": true,
+        "detail": "final_result counts match raw studentInfo.csv exactly: {'Distinction': 3024, 'Fail': 7052, 'Pass': 12361, 'Withdrawn': 10156}"
+      },
+      {
+        "check": "day_28_no_future_vle_activity",
+        "passed": true,
+        "detail": "rows_with_vle_last_click_gt_28=0, negative_days_since_last_click=0"
+      },
+      {
+        "check": "day_28_no_future_assessments",
+        "passed": true,
+        "detail": "rows_with_assess_latest_submit_day_gt_28=0"
+      },
+      {
+        "check": "day_28_no_future_registration_date",
+        "passed": true,
+        "detail": "rows_with_date_registration_gt_28=0"
+      },
+      {
+        "check": "day_28_completion_ratio_bounded",
+        "passed": true,
+        "detail": "out_of_bounds_completion_ratio_rows=0"
+      },
+      {
+        "check": "day_60_unique_enrollment_keys",
+        "passed": true,
+        "detail": "rows=32593 (expected 32593), duplicate_keys=0"
+      },
+      {
+        "check": "day_60_target_distribution_preserved",
+        "passed": true,
+        "detail": "final_result counts match raw studentInfo.csv exactly: {'Distinction': 3024, 'Fail': 7052, 'Pass': 12361, 'Withdrawn': 10156}"
+      },
+      {
+        "check": "day_60_no_future_vle_activity",
+        "passed": true,
+        "detail": "rows_with_vle_last_click_gt_60=0, negative_days_since_last_click=0"
+      },
+      {
+        "check": "day_60_no_future_assessments",
+        "passed": true,
+        "detail": "rows_with_assess_latest_submit_day_gt_60=0"
+      },
+      {
+        "check": "day_60_no_future_registration_date",
+        "passed": true,
+        "detail": "rows_with_date_registration_gt_60=0"
+      },
+      {
+        "check": "day_60_completion_ratio_bounded",
+        "passed": true,
+        "detail": "out_of_bounds_completion_ratio_rows=0"
+      },
+      {
+        "check": "day_90_unique_enrollment_keys",
+        "passed": true,
+        "detail": "rows=32593 (expected 32593), duplicate_keys=0"
+      },
+      {
+        "check": "day_90_target_distribution_preserved",
+        "passed": true,
+        "detail": "final_result counts match raw studentInfo.csv exactly: {'Distinction': 3024, 'Fail': 7052, 'Pass': 12361, 'Withdrawn': 10156}"
+      },
+      {
+        "check": "day_90_no_future_vle_activity",
+        "passed": true,
+        "detail": "rows_with_vle_last_click_gt_90=0, negative_days_since_last_click=0"
+      },
+      {
+        "check": "day_90_no_future_assessments",
+        "passed": true,
+        "detail": "rows_with_assess_latest_submit_day_gt_90=0"
+      },
+      {
+        "check": "day_90_no_future_registration_date",
+        "passed": true,
+        "detail": "rows_with_date_registration_gt_90=0"
+      },
+      {
+        "check": "day_90_completion_ratio_bounded",
+        "passed": true,
+        "detail": "out_of_bounds_completion_ratio_rows=0"
+      },
+      {
+        "check": "day_120_unique_enrollment_keys",
+        "passed": true,
+        "detail": "rows=32593 (expected 32593), duplicate_keys=0"
+      },
+      {
+        "check": "day_120_target_distribution_preserved",
+        "passed": true,
+        "detail": "final_result counts match raw studentInfo.csv exactly: {'Distinction': 3024, 'Fail': 7052, 'Pass': 12361, 'Withdrawn': 10156}"
+      },
+      {
+        "check": "day_120_no_future_vle_activity",
+        "passed": true,
+        "detail": "rows_with_vle_last_click_gt_120=0, negative_days_since_last_click=0"
+      },
+      {
+        "check": "day_120_no_future_assessments",
+        "passed": true,
+        "detail": "rows_with_assess_latest_submit_day_gt_120=0"
+      },
+      {
+        "check": "day_120_no_future_registration_date",
+        "passed": true,
+        "detail": "rows_with_date_registration_gt_120=0"
+      },
+      {
+        "check": "day_120_completion_ratio_bounded",
+        "passed": true,
+        "detail": "out_of_bounds_completion_ratio_rows=0"
+      },
+      {
+        "check": "monotonic_vle_clicks_day_28_to_60",
+        "passed": true,
+        "detail": "All enrollments satisfy vle_total_clicks(day 60) >= vle_total_clicks(day 28)."
+      },
+      {
+        "check": "monotonic_assess_count_day_28_to_60",
+        "passed": true,
+        "detail": "All enrollments satisfy assess_submitted_count(day 60) >= assess_submitted_count(day 28)."
+      },
+      {
+        "check": "monotonic_vle_clicks_day_60_to_90",
+        "passed": true,
+        "detail": "All enrollments satisfy vle_total_clicks(day 90) >= vle_total_clicks(day 60)."
+      },
+      {
+        "check": "monotonic_assess_count_day_60_to_90",
+        "passed": true,
+        "detail": "All enrollments satisfy assess_submitted_count(day 90) >= assess_submitted_count(day 60)."
+      },
+      {
+        "check": "monotonic_vle_clicks_day_90_to_120",
+        "passed": true,
+        "detail": "All enrollments satisfy vle_total_clicks(day 120) >= vle_total_clicks(day 90)."
+      },
+      {
+        "check": "monotonic_assess_count_day_90_to_120",
+        "passed": true,
+        "detail": "All enrollments satisfy assess_submitted_count(day 120) >= assess_submitted_count(day 90)."
+      },
+      {
+        "check": "group_holdout_student_isolation",
+        "passed": true,
+        "detail": "train/test student overlap=0"
+      },
+      {
+        "check": "group_kfold_student_isolation",
+        "passed": true,
+        "detail": "cross-fold student overlap=0 across 5 folds"
+      },
+      {
+        "check": "temporal_strict_student_isolation",
+        "passed": true,
+        "detail": "temporal train/test unseen-student overlap=0"
+      }
+    ]
+  }
+}
