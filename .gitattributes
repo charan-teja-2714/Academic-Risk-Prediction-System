@@ -1,1 +1,1 @@
-artifacts/multiclass/*.joblib filter=lfs diff=lfs merge=lfs -text
+OULAD-Student-Performance-ML/models/saved_models/multiclass_*.joblib filter=lfs diff=lfs merge=lfs -text

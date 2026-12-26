@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+ Distinction     0.4830    0.6244    0.5446       591
+        Pass     0.7121    0.7325    0.7221      2482
+        Fail     0.6475    0.6398    0.6436      1441
+   Withdrawn     0.3190    0.1533    0.2071       437
+
+    accuracy                         0.6415      4951
+   macro avg     0.5404    0.5375    0.5294      4951
+weighted avg     0.6312    0.6415    0.6326      4951
