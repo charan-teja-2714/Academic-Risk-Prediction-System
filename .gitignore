@@ -1,54 +1,63 @@
-# Python
+# ==============================================================================
+# Standalone OULAD Student Performance Prediction — Repository Ignore Rules
+# Only the 17 standalone application files are tracked on GitHub.
+# Excluded directories remain preserved locally on disk.
+# ==============================================================================
+
+# Python & virtual environments
 __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
+.pytest_cache/
 .venv/
 venv/
-.pytest_cache/
+env/
 
-# Node / Vite
-frontend/node_modules/
-frontend/dist/
-*.local
-
-# Runtime SQLite, temp uploads & launcher PID file
-backend/data/*.db
-backend/data/*.db-wal
-backend/data/*.db-shm
-backend/data/uploads/
-.demo_launcher_pids.json
-
-# Environment variables / secrets (never commit real API keys or certificates)
+# Secrets & local environment
 .env
 .env.*
-!.env.example
 *.pem
 *.key
 *.p12
 *.pfx
 
-# Raw & processed datasets (large / governance-controlled; keep JSON summaries in processed/)
+# Raw & processed datasets (NEVER push raw OULAD CSVs)
+data/
 backend/data/raw/
-backend/data/processed/*/*.csv
-data/raw/
-data/processed/
+backend/data/processed/
 
-# Large or regenerable model binaries (manage via Git LFS or separate artifact storage)
-# Small primary XGBoost binaries (0.30 MB each) and legacy demo v1.0.0 binaries (0.40 MB total) remain tracked.
-backend/models/oulad/multiclass_*_random_forest_balanced.joblib
-backend/models/oulad_alternatives/*.joblib
-*.pt
-*.pth
-*.h5
-*.onnx
+# Databases & runtime files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.demo_launcher_pids.json
 
-# Regenerable heavy SHAP binary arrays and rendered plot exports (keep text/CSV/JSON reports)
-reports/oulad_explainability/shap_samples/
-reports/oulad_explainability/plots/
-reports/oulad_explainability/waterfalls/
+# Excluded application folders (preserved locally, untracked from GitHub)
+frontend/
+backend/
+tests/
+reports/
+ml_pipeline/
+scripts/
+sample_data/
+templates/
+config/
+Student-Performance-Prediction/
 
-# OS / Editor / Build
+# Keep only the standalone mapping document inside docs/
+docs/*
+!docs/standalone_oulad_demo_mapping.md
+
+# Superseded / unrelated root files (preserved locally, untracked from GitHub)
+.env.example
+README_STANDALONE_DEMO.md
+run_demo.bat
+stop_demo.bat
+
+# OS / Editor / Temp / Build
 .DS_Store
 Thumbs.db
 .vscode/
@@ -58,7 +67,5 @@ Thumbs.db
 .ipynb_checkpoints/
 build/
 dist/
-
-# Raw generated training dataset cache (keep code reproducible)
-ml_pipeline/data/generated/
-
+node_modules/
+*.local
