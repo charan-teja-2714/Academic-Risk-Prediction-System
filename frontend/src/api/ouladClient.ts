@@ -9,7 +9,7 @@ import type {
   OuladModelInfoResponse,
 } from "../types/oulad";
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api";
+const API_BASE = import.meta.env.VITE_OULAD_API_BASE_URL || "/api/oulad";
 
 export class OuladApiError extends Error {
   status: number;

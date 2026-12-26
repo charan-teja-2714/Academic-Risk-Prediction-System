@@ -3,6 +3,8 @@ export type RiskStatus = "At Risk" | "Not At Risk";
 export type OutcomeLabel = "Distinction" | "Pass" | "Fail" | "Withdrawn";
 
 export interface OuladHealthResponse {
+  domain?: string;
+  enabled?: boolean;
   status: string;
   models_loaded: boolean;
   checkpoints: number[];

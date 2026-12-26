@@ -16,6 +16,7 @@ load_dotenv(BACKEND_DIR / ".env", override=False)
 DATA_DIR = Path(os.getenv("ACADEMIC_DATA_DIR", str(BACKEND_DIR / "data")))
 UPLOAD_DIR = DATA_DIR / "uploads"
 DB_PATH = Path(os.getenv("ACADEMIC_DB_PATH", str(DATA_DIR / "academic_risk.db")))
+ENGINEERING_DB_PATH = Path(os.getenv("ENGINEERING_DB_PATH", str(DATA_DIR / "engineering_college.db")))
 DEFAULT_SCHEMA_PATH = PROJECT_ROOT / "config" / "academic_schema.json"
 ARTIFACTS_DIR = Path(os.getenv("ACADEMIC_ARTIFACTS_DIR", str(PROJECT_ROOT / "ml_pipeline" / "artifacts")))
 SAMPLE_DATA_DIR = PROJECT_ROOT / "sample_data"
