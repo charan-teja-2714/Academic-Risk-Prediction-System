@@ -1,7 +1,8 @@
 # ==============================================================================
-# Standalone OULAD Student Performance Prediction — Repository Ignore Rules
-# Only the 17 standalone application files are tracked on GitHub.
-# Excluded directories remain preserved locally on disk.
+# OULAD-Student-Performance-ML — Repository Ignore Rules
+# Only .gitignore, .gitattributes, and OULAD-Student-Performance-ML/ (excluding
+# studentVle.csv and caches) are tracked in the latest repository snapshot.
+# All excluded files and directories remain preserved locally on disk.
 # ==============================================================================
 
 # Python & virtual environments
@@ -22,10 +23,13 @@ env/
 *.p12
 *.pfx
 
-# Raw & processed datasets (NEVER push raw OULAD CSVs)
-data/
-backend/data/raw/
-backend/data/processed/
+# Raw studentVle.csv exceeds GitHub's 100 MB file limit (432.81 MB)
+OULAD-Student-Performance-ML/datasets/raw/studentVle.csv
+
+# Other raw & processed datasets in parent repo
+/data/
+/backend/data/raw/
+/backend/data/processed/
 
 # Databases & runtime files
 *.db
@@ -36,26 +40,31 @@ backend/data/processed/
 .demo_launcher_pids.json
 
 # Excluded application folders (preserved locally, untracked from GitHub)
-frontend/
-backend/
-tests/
-reports/
-ml_pipeline/
-scripts/
-sample_data/
-templates/
-config/
-Student-Performance-Prediction/
+/frontend/
+/backend/
+/tests/
+/reports/
+/ml_pipeline/
+/scripts/
+/sample_data/
+/templates/
+/config/
+/Student-Performance-Prediction/
 
-# Keep only the standalone mapping document inside docs/
-docs/*
-!docs/standalone_oulad_demo_mapping.md
+# Previous standalone Tkinter demo files at repo root (preserved locally)
+/README.md
+/requirements.txt
+/demo.py
+/artifacts/
+/src/
+/standalone_oulad_demo/
+/docs/
 
-# Superseded / unrelated root files (preserved locally, untracked from GitHub)
-.env.example
-README_STANDALONE_DEMO.md
-run_demo.bat
-stop_demo.bat
+# Superseded / unrelated root files (preserved locally)
+/.env.example
+/README_STANDALONE_DEMO.md
+/run_demo.bat
+/stop_demo.bat
 
 # OS / Editor / Temp / Build
 .DS_Store

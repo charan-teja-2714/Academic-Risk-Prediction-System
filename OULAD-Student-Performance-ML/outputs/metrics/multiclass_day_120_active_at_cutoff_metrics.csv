@@ -1,0 +1,2 @@
+task,model,cutoff_day,cohort,test_rows,accuracy,balanced_accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,roc_auc_macro_ovr,pr_auc_macro_ovr,multiclass_log_loss
+multiclass,random_forest_balanced,120,active_at_cutoff,4951,0.6415,0.5375,0.5404,0.5375,0.5294,0.6326,0.8286,0.5652,0.8732

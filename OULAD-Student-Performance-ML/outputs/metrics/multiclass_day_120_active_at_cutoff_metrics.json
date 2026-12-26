@@ -1,0 +1,123 @@
+{
+  "task": "multiclass",
+  "model_name": "random_forest_balanced",
+  "label_encoding": {
+    "Distinction": 0,
+    "Pass": 1,
+    "Fail": 2,
+    "Withdrawn": 3
+  },
+  "model_path": "I:\\FYP26_27\\ABC\\OULAD-Student-Performance-ML\\models\\saved_models\\multiclass_day_120_random_forest_balanced.joblib",
+  "cutoff_day": 120,
+  "cohort": "active_at_cutoff",
+  "evaluated_at_utc": "2026-12-26T16:08:15.244064+00:00",
+  "test_rows": 4951,
+  "overlap_check": {
+    "split_label": "multiclass_eval_day_120",
+    "train_rows": 19826,
+    "test_rows": 4951,
+    "train_unique_students": 18278,
+    "test_unique_students": 4571,
+    "overlap_students": 0
+  },
+  "cohort_summary": {
+    "cutoff_day": 120,
+    "cohort": "active_at_cutoff",
+    "eligibility_rule": "Retain enrollments where date_unregistration is NaN OR date_unregistration > 120. Excludes students known to have withdrawn on or before cutoff; keeps subsequent withdrawals as valid at-risk outcomes.",
+    "total_source_rows": 32593,
+    "cohort_rows": 24777,
+    "excluded_already_unregistered": 7816,
+    "null_unregistration_withdrawn_retained": 93,
+    "unique_students": 22849,
+    "final_result_distribution": {
+      "Distinction": 3024,
+      "Fail": 7044,
+      "Pass": 12361,
+      "Withdrawn": 2348
+    },
+    "binary_risk_distribution": {
+      "0_not_at_risk": 15385,
+      "1_at_risk": 9392
+    },
+    "binary_at_risk_rate": 0.3791
+  },
+  "metrics": {
+    "accuracy": 0.6415,
+    "balanced_accuracy": 0.5375,
+    "macro_precision": 0.5404,
+    "macro_recall": 0.5375,
+    "macro_f1": 0.5294,
+    "weighted_f1": 0.6326,
+    "roc_auc_macro_ovr": 0.8286,
+    "pr_auc_macro_ovr": 0.5652,
+    "multiclass_log_loss": 0.8732,
+    "per_class": {
+      "Distinction": {
+        "precision": 0.483,
+        "recall": 0.6244,
+        "f1": 0.5446,
+        "support": 591,
+        "roc_auc_ovr": 0.898,
+        "pr_auc_ovr": 0.5226
+      },
+      "Pass": {
+        "precision": 0.7121,
+        "recall": 0.7325,
+        "f1": 0.7221,
+        "support": 2482,
+        "roc_auc_ovr": 0.7958,
+        "pr_auc_ovr": 0.759
+      },
+      "Fail": {
+        "precision": 0.6475,
+        "recall": 0.6398,
+        "f1": 0.6436,
+        "support": 1441,
+        "roc_auc_ovr": 0.8518,
+        "pr_auc_ovr": 0.712
+      },
+      "Withdrawn": {
+        "precision": 0.319,
+        "recall": 0.1533,
+        "f1": 0.2071,
+        "support": 437,
+        "roc_auc_ovr": 0.7689,
+        "pr_auc_ovr": 0.2673
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "Distinction",
+        "Pass",
+        "Fail",
+        "Withdrawn"
+      ],
+      "matrix": [
+        [
+          369,
+          209,
+          10,
+          3
+        ],
+        [
+          357,
+          1818,
+          264,
+          43
+        ],
+        [
+          22,
+          400,
+          922,
+          97
+        ],
+        [
+          16,
+          126,
+          228,
+          67
+        ]
+      ]
+    }
+  }
+}

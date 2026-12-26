@@ -1,0 +1,27 @@
+{
+  "Not At Risk (Pass/Distinction)": {
+    "precision": 0.8312965722801788,
+    "recall": 0.9075821672632607,
+    "f1-score": 0.8677660236465464,
+    "support": 3073.0
+  },
+  "At Risk (Fail/Withdrawn)": {
+    "precision": 0.8220551378446115,
+    "recall": 0.6986155484558041,
+    "f1-score": 0.7553252734599885,
+    "support": 1878.0
+  },
+  "accuracy": 0.8283175116138154,
+  "macro avg": {
+    "precision": 0.8266758550623952,
+    "recall": 0.8030988578595324,
+    "f1-score": 0.8115456485532675,
+    "support": 4951.0
+  },
+  "weighted avg": {
+    "precision": 0.8277911362329167,
+    "recall": 0.8283175116138154,
+    "f1-score": 0.8251153007925056,
+    "support": 4951.0
+  }
+}
