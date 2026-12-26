@@ -1,18 +1,16 @@
-"""Standalone inference wrapper reusing the exact repository OULAD schema & pipelines.
+"""Standalone inference wrapper reusing the unmodified OULAD schema & saved pipelines.
 
 - Zero FastAPI, SQLite, React, or LLM dependencies.
-- Reuses `backend/app/services/oulad_schema.py` directly (pure stdlib) for feature definitions,
-  allowed categories, derived identities, and completeness assessment.
-- Loads existing saved scikit-learn pipelines read-only; never retrains or mutates artifacts.
-- Preserves blank optional inputs as None/NaN (handled transparently by each pipeline's fitted
-  SimpleImputer) instead of fabricating zeros or defaults.
+- Zero references to any external repository path.
+- Reuses `src/oulad_schema.py` directly (verbatim unmodified provenance).
+- Loads saved scikit-learn pipelines read-only from `artifacts/`; never retrains or mutates them.
+- Preserves blank optional inputs as None/NaN (handled by each pipeline's fitted SimpleImputer).
 """
 
 from __future__ import annotations
 
 import json
 import math
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -21,8 +19,17 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from src.oulad_schema import (
+    CATEGORICAL_ALLOWED_VALUES,
+    CORE_FIELD_SPECS,
+    CORE_SPEC_BY_FEATURE,
+    GRANULAR_VLE_ACTIVITY_COLUMNS,
+    FieldSpec,
+    assess_data_completeness,
+    derive_and_assemble_features,
+)
+
 from .config import (
-    BACKEND_DIR,
     BINARY_ARTIFACT_NAME,
     BINARY_CLASS_MAPPING,
     BINARY_MODEL_PATH,
@@ -36,22 +43,6 @@ from .config import (
     UNCALIBRATED_NOTICE,
 )
 
-# Reuse pure-Python OULAD schema module directly without importing FastAPI/app routers.
-_SERVICES_DIR = BACKEND_DIR / "app" / "services"
-if str(_SERVICES_DIR) not in sys.path:
-    sys.path.insert(0, str(_SERVICES_DIR))
-
-from oulad_schema import (  # noqa: E402
-    CATEGORICAL_ALLOWED_VALUES,
-    CORE_FIELD_SPECS,
-    CORE_SPEC_BY_FEATURE,
-    GRANULAR_VLE_ACTIVITY_COLUMNS,
-    FieldSpec,
-    assess_data_completeness,
-    derive_and_assemble_features,
-)
-
-# Partition the 33 human-enterable fields into the 4 clean GUI sections requested.
 COURSE_FEATURES: tuple[str, ...] = (
     "num_of_prev_attempts",
     "studied_credits",
@@ -129,16 +120,13 @@ class ArtifactLoadError(RuntimeError):
 
 @dataclass(frozen=True)
 class PredictionResult:
-    # Binary risk (XGBoost)
     risk_class_id: int
     risk_label: str
     risk_probability_positive: float | None
     risk_class_probabilities: dict[str, float] | None
-    # Multiclass final result (Balanced Random Forest)
     final_result_class_id: int
     final_result_label: str
     final_result_probabilities: dict[str, float] | None
-    # Metadata & transparency
     probabilities_calibrated: bool
     calibration_notice: str
     scope_notice: str
@@ -156,7 +144,6 @@ def get_field_spec(feature_name: str) -> FieldSpec:
 
 
 def _sanitize_description_for_gui(desc: str) -> str:
-    """Keep field descriptions clear and free of checkpoint-day references."""
     text = desc
     text = text.replace("on or before the selected checkpoint day", "so far")
     text = text.replace("by the selected checkpoint day", "so far")
@@ -176,10 +163,7 @@ def validate_manual_inputs(
     raw_inputs: dict[str, Any],
     horizon_day: int = INTERNAL_HORIZON_DAY,
 ) -> tuple[dict[str, Any], list[str]]:
-    """Validate raw manual form inputs strictly without inventing missing values.
-
-    Returns (clean_core_values, errors). Blank optional fields remain None.
-    """
+    """Validate raw manual form inputs strictly without inventing missing values."""
     clean: dict[str, Any] = {}
     errors: list[str] = []
 
@@ -218,7 +202,7 @@ def validate_manual_inputs(
                 errors.append(f"{spec.excel_header}: Must be at most {int(upper)}.")
                 continue
             clean[spec.model_feature] = ival
-        else:  # number
+        else:
             try:
                 fval = float(text)
             except ValueError:
@@ -236,7 +220,6 @@ def validate_manual_inputs(
                 continue
             clean[spec.model_feature] = fval
 
-    # Cross-field logical consistency checks
     sub = clean.get("assess_submitted_count")
     scored = clean.get("assess_scored_count")
     due = clean.get("assess_due_count_by_cutoff")
@@ -279,10 +262,19 @@ def validate_manual_inputs(
 
 
 class StandaloneOuladPredictor:
-    """Loads the two fixed-horizon saved OULAD pipelines read-only and executes inference."""
+    """Loads the two fixed-horizon saved OULAD pipelines from `artifacts/` read-only."""
 
-    def __init__(self, models_dir: Path | None = None) -> None:
-        self.models_dir = models_dir or BACKEND_DIR / "models" / "oulad"
+    def __init__(
+        self,
+        binary_model_path: Path | None = None,
+        multiclass_model_path: Path | None = None,
+        feature_metadata_path: Path | None = None,
+        model_config_path: Path | None = None,
+    ) -> None:
+        self.binary_model_path = binary_model_path or BINARY_MODEL_PATH
+        self.multiclass_model_path = multiclass_model_path or MULTICLASS_MODEL_PATH
+        self.feature_metadata_path = feature_metadata_path or FEATURE_METADATA_PATH
+        self.model_config_path = model_config_path or MODEL_CONFIG_PATH
         self.feature_names: list[str] = []
         self.numeric_features: list[str] = []
         self.categorical_features: list[str] = []
@@ -309,24 +301,23 @@ class StandaloneOuladPredictor:
         return actual_classes
 
     def load(self) -> None:
-        feat_path = self.models_dir / FEATURE_METADATA_PATH.name
-        cfg_path = self.models_dir / MODEL_CONFIG_PATH.name
-        bin_path = self.models_dir / BINARY_MODEL_PATH.name
-        mc_path = self.models_dir / MULTICLASS_MODEL_PATH.name
-
-        for req in (feat_path, cfg_path, bin_path, mc_path):
+        for req in (
+            self.feature_metadata_path,
+            self.model_config_path,
+            self.binary_model_path,
+            self.multiclass_model_path,
+        ):
             if not req.is_file():
                 raise ArtifactLoadError(f"Required artifact file not found: {req}")
 
-        feat_meta = json.loads(feat_path.read_text(encoding="utf-8"))
+        feat_meta = json.loads(self.feature_metadata_path.read_text(encoding="utf-8"))
         self.feature_names = list(feat_meta["all_features"])
         self.numeric_features = list(feat_meta["numeric_features"])
         self.categorical_features = list(feat_meta["categorical_features"])
         if len(self.feature_names) != 57:
             raise ArtifactLoadError(f"Expected 57 features; found {len(self.feature_names)}.")
 
-        # Verify saved config class mapping matches our constants
-        cfg_meta = json.loads(cfg_path.read_text(encoding="utf-8"))
+        cfg_meta = json.loads(self.model_config_path.read_text(encoding="utf-8"))
         expected_mc = cfg_meta.get("multiclass_label_encoding", {})
         for label, idx in expected_mc.items():
             if MULTICLASS_CLASS_MAPPING.get(int(idx)) != label:
@@ -334,8 +325,8 @@ class StandaloneOuladPredictor:
                     f"Multiclass label mismatch in model_config.json: {idx} -> {label}"
                 )
 
-        self.binary_pipeline = joblib.load(bin_path)
-        self.multiclass_pipeline = joblib.load(mc_path)
+        self.binary_pipeline = joblib.load(self.binary_model_path)
+        self.multiclass_pipeline = joblib.load(self.multiclass_model_path)
         self.binary_classes = self._verify_pipeline(self.binary_pipeline, [0, 1], BINARY_ARTIFACT_NAME)
         self.multiclass_classes = self._verify_pipeline(
             self.multiclass_pipeline, [0, 1, 2, 3], MULTICLASS_ARTIFACT_NAME
@@ -347,7 +338,6 @@ class StandaloneOuladPredictor:
             self.load()
 
     def predict(self, raw_inputs: dict[str, Any]) -> PredictionResult:
-        """Validate inputs, reuse repository feature assembly, and invoke saved pipelines."""
         self.ensure_loaded()
         clean_core, errors = validate_manual_inputs(raw_inputs, horizon_day=INTERNAL_HORIZON_DAY)
         if errors:
@@ -360,7 +350,6 @@ class StandaloneOuladPredictor:
         )
         completeness, warnings = assess_data_completeness(clean_core, missing_feats)
 
-        # Build DataFrame in exact training column order and dtypes
         X_df = pd.DataFrame([model_row], columns=self.feature_names)
         for col in self.numeric_features:
             X_df[col] = pd.to_numeric(X_df[col], errors="coerce")
@@ -398,7 +387,6 @@ class StandaloneOuladPredictor:
                 for col_i, cls_int in enumerate(self.multiclass_classes)
             }
 
-        # Explicit transparency notice about granular VLE activity breakdown fields
         granular_missing = [g for g in GRANULAR_VLE_ACTIVITY_COLUMNS if g in missing_feats]
         if granular_missing and len(granular_missing) == len(GRANULAR_VLE_ACTIVITY_COLUMNS):
             extra_note = (

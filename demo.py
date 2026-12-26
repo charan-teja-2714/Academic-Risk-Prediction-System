@@ -38,7 +38,7 @@ def main() -> int:
             file=sys.stderr,
         )
         print(
-            "Install required packages manually (e.g., pip install -r backend/requirements.txt). "
+            "Install required packages manually (e.g., pip install -r requirements.txt). "
             "No packages were installed automatically.",
             file=sys.stderr,
         )

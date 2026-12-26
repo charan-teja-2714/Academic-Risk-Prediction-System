@@ -7,7 +7,7 @@
 
 ## 1. Selected Model Artifacts & Fixed Internal Horizon
 
-Evaluated from `backend/models/oulad/evaluation_metadata.json` (`active_at_cutoff` cohort, 5-fold GroupKFold CV grouped by `id_student`):
+Evaluated from `artifacts/evaluation_metadata.json` (`active_at_cutoff` cohort, 5-fold GroupKFold CV grouped by `id_student`):
 
 | Prediction Horizon | Binary XGBoost (`cv_pr_auc_mean` / Holdout / Temporal) | Multiclass Balanced RF (`cv_macro_f1_mean` / Holdout / Temporal) |
 | --- | --- | --- |
@@ -16,9 +16,9 @@ Evaluated from `backend/models/oulad/evaluation_metadata.json` (`active_at_cutof
 | Day 90 | 0.8468 / 0.8511 / 0.8123 | 0.5078 / 0.5131 / 0.4655 |
 | **Day 120 (Selected)** | **0.8765 / 0.8693 / 0.8420** | **0.5325 / 0.5294 / 0.4882** |
 
-- **Binary At-Risk Artifact:** `backend/models/oulad/binary_day_120_xgboost.joblib`
+- **Binary At-Risk Artifact:** `artifacts/binary/binary_day_120_xgboost.joblib`
   - Exact class mapping (`model_config.json`): `0` = `Pass or Distinction`, `1` = `Fail or Withdrawn`.
-- **Multiclass Final-Result Artifact:** `backend/models/oulad/multiclass_day_120_random_forest_balanced.joblib`
+- **Multiclass Final-Result Artifact:** `artifacts/multiclass/multiclass_day_120_random_forest_balanced.joblib`
   - Exact class mapping (`model_config.json`): `0` = `Distinction`, `1` = `Pass`, `2` = `Fail`, `3` = `Withdrawn`.
 - **Horizon Handling:** Fixed internally at `INTERNAL_HORIZON_DAY = 120` in `standalone_oulad_demo/config.py`. No horizon selector (`Day 28`, `Day 60`, `Day 90`, `Day 120`) appears in the GUI input form. This cutoff represents an OULAD online-course day, not an Indian semester duration.
 - **Calibration Status:** Probabilities from both models are **uncalibrated**.
@@ -27,7 +27,7 @@ Evaluated from `backend/models/oulad/evaluation_metadata.json` (`active_at_cutof
 
 ## 2. Complete 57-Feature Mapping Table
 
-All 57 features verified directly against `backend/models/oulad/feature_metadata.json` and reused via `backend/app/services/oulad_schema.py::derive_and_assemble_features()`.
+All 57 features verified directly against `artifacts/feature_metadata.json` and reused via `src/oulad_schema.py::derive_and_assemble_features()`.
 
 ### A. 33 Human-Enterable GUI Fields (10 Primary + 23 Optional Detailed)
 
